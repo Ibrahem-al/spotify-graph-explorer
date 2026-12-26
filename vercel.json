@@ -1,18 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- app/ components/ hooks/ lib/ public/ cleaning.py next.config.ts package.json pnpm-lock.yaml postcss.config.mjs vercel.json",
-  "git": {
-    "deploymentEnabled": {
-      "*": false,
-      "master": true
-    }
-  },
-  "headers": [
-    {
-      "source": "/csvs/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=3600" }
-      ]
-    }
-  ]
+  "ignoreCommand": "p=\"$VERCEL_GIT_PREVIOUS_SHA\"; [ \"$p\" ] && [ \"$p\" != \"$(git rev-parse HEAD)\" ] && git diff --quiet \"$p\" HEAD -- . ':!README.md' ':!PLAN.md' ':!prompt.md' ':!AGENTS.md' ':!CLAUDE.md' ':!design-system' ':!tests' || exit 1"
 }
