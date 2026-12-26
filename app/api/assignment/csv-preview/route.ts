@@ -85,16 +85,23 @@ export async function GET(req: Request) {
       totalRows = Math.max(0, lines - 1);
     }
 
-    return NextResponse.json({
-      file,
-      exists: true,
-      sizeBytes: stat.size,
-      columns,
-      rows,
-      totalRows,
-      previewCount: rows.length,
-      modifiedAt: stat.mtime.toISOString(),
-    });
+    return NextResponse.json(
+      {
+        file,
+        exists: true,
+        sizeBytes: stat.size,
+        columns,
+        rows,
+        totalRows,
+        previewCount: rows.length,
+        modifiedAt: stat.mtime.toISOString(),
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=3600",
+        },
+      }
+    );
   } finally {
     await fd.close();
   }
