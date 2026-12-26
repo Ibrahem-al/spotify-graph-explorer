@@ -10,5 +10,12 @@ export async function GET(req: Request) {
   if (!connected) {
     return NextResponse.json({ ok: false, reason: "Neo4j unreachable" }, { status: 503 });
   }
-  return NextResponse.json({ ok: true });
+  return NextResponse.json(
+    { ok: true },
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=30",
+      },
+    }
+  );
 }
